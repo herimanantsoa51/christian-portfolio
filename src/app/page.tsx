@@ -58,7 +58,7 @@ const technologies = [
   "Arduino",
 ];
 
-const languages = ["Java", "C#", "TypeScript", "PHP"];
+const languages = ["Java", "C#", "TypeScript", "PHP", "C", "C++", "Bash", "Linux"];
 
 function MailIcon() {
   return (
@@ -91,7 +91,7 @@ export default function Home() {
       <header>
         <h1>HERIMANANTSOA Manitriniaina Christian</h1>
         <p className="subtitle">
-          Responsable système et DevOps, développeur, chef de projet
+          Responsable système et DevOps, développeur
         </p>
         <p className="meta">
           Licence MISA, Mathématique Informatique Statistique Appliquée,
@@ -103,7 +103,7 @@ export default function Home() {
         <section>
           <h2><strong>PROFILE</strong></h2>
           <p>
-            Responsable système et DevOps, développeur, chef de projet.
+            Responsable système et DevOps, développeur.
             Mes compétences en fabrications numériques d'abord, et ma passion
             pour l'aviation, avec Manidina Airports en exemple : une carte
             mondiale interactive avec 89 000 aéroports. Je construis des

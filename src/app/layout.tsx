@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   description:
-    "Portfolio de HERIMANANTSOA Manitriniaina Christian, Responsable système et DevOps, développeur, chef de projet.",
+    "Portfolio de HERIMANANTSOA Manitriniaina Christian, Responsable système et DevOps, développeur.",
   title: "HERIMANANTSOA Manitriniaina Christian, Portfolio",
 };
 
