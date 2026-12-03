@@ -60,9 +60,18 @@ const technologies = [
 
 const languages = ["Java", "C#", "TypeScript", "PHP", "C", "C++", "Bash", "Linux"];
 
+const methodSteps = [
+  "Écouter l'équipe et comprendre le besoin, avant de construire.",
+  "Travailler par petites itérations courtes, et montrer le résultat.",
+  "Tester en vrai, dans le navigateur, avec de vraies données.",
+  "Prendre les retours de l'équipe, et corriger.",
+  "Sauvegarder avant de changer quelque chose.",
+  "Vérifier avant de dire que c'est fini.",
+];
+
 function MailIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <rect x="2" y="4" width="20" height="16" rx="2" />
       <path d="M2 7l10 6L22 7" />
     </svg>
@@ -85,127 +94,205 @@ function LinkedInIcon() {
   );
 }
 
+function ArrowIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      <header>
-        <h1>HERIMANANTSOA Manitriniaina Christian</h1>
-        <p className="subtitle">
-          Responsable système et DevOps, développeur
-        </p>
-        <p className="meta">
-          Licence MISA, Mathématique Informatique Statistique Appliquée,
-          Université d'Antananarivo, 2023 à 2026
-        </p>
-        <p className="meta">Antananarivo, Madagascar</p>
+      <nav className="topnav" aria-label="Navigation principale">
+        <div className="container nav-inner">
+          <a className="brand" href="#top" aria-label="Haut de page">
+            <span className="brand-mark" aria-hidden="true">CH</span>
+            <span className="brand-name">Christian Herimanantsoa</span>
+          </a>
+          <div className="nav-links">
+            <a href="#profil">Profil</a>
+            <a href="#projets">Projets</a>
+            <a href="#competences">Compétences</a>
+            <a href="#formation">Formation</a>
+            <a href="#methode">Méthode</a>
+          </div>
+          <a className="btn btn-dark nav-cta" href="#contact">Me contacter</a>
+        </div>
+      </nav>
+
+      <header className="hero" id="top">
+        <div className="container">
+          <p className="eyebrow">Portfolio</p>
+          <h1>
+            HERIMANANTSOA
+            <br />
+            Manitriniaina Christian
+          </h1>
+          <p className="subtitle">
+            Responsable système et DevOps, développeur
+          </p>
+          <p className="hero-text">
+            Licence MISA, Mathématique Informatique Statistique Appliquée,
+            Université d&apos;Antananarivo, 2023 à 2026
+          </p>
+          <p className="hero-location">Antananarivo, Madagascar</p>
+          <div className="hero-actions">
+            <a className="btn btn-dark" href="#projets">
+              Voir les projets
+              <ArrowIcon />
+            </a>
+            <a className="btn btn-outline" href="#contact">
+              Me contacter
+            </a>
+          </div>
+        </div>
       </header>
+
       <main>
-        <section>
-          <h2><strong>PROFILE</strong></h2>
-          <p>
-            Responsable système et DevOps, développeur.
-            Mes compétences en fabrications numériques d'abord, et ma passion
-            pour l'aviation, avec Manidina Airports en exemple : une carte
-            mondiale interactive avec 89 000 aéroports. Je construis des
-            systèmes qui marchent en vrai, sur des serveurs, avec des
-            déploiements, de la sécurité, des sauvegardes et une bonne
-            disponibilité. Je travaille avec les équipes, je mets en place les
-            outils, pas à pas, et je vérifie que tout fonctionne.
-          </p>
+        <section id="profil" aria-labelledby="profil-titre">
+          <div className="container">
+            <p className="section-number">01</p>
+            <h2 id="profil-titre"><strong>PROFILE</strong></h2>
+            <p className="lead">
+              Responsable système et DevOps, développeur.
+              Mes compétences en fabrications numériques d&apos;abord, et ma passion
+              pour l&apos;aviation, avec Manidina Airports en exemple : une carte
+              mondiale interactive avec 89 000 aéroports. Je construis des
+              systèmes qui marchent en vrai, sur des serveurs, avec des
+              déploiements, de la sécurité, des sauvegardes et une bonne
+              disponibilité. Je travaille avec les équipes, je mets en place les
+              outils, pas à pas, et je vérifie que tout fonctionne.
+            </p>
+          </div>
         </section>
 
-        <section>
-          <h2>Projets</h2>
-          {projects.map((project) => (
-            <article className="project" key={project.title}>
-              <h3>{project.title}</h3>
-              <p className="meta">{project.period}</p>
-              <p>{project.description}</p>
-              {project.title === "Manidina Airports" && (
-                <p>
-                  <a href="https://manidina.tanikomadagascar.com">
-                    manidina.tanikomadagascar.com
-                  </a>
-                </p>
-              )}
-            </article>
-          ))}
+        <section id="projets" aria-labelledby="projets-titre">
+          <div className="container">
+            <p className="section-number">02</p>
+            <h2 id="projets-titre">Projets</h2>
+            <div className="projects-grid">
+              {projects.map((project) => (
+                <article className="project-card" key={project.title}>
+                  <p className="project-period">{project.period}</p>
+                  <h3>{project.title}</h3>
+                  <p className="project-desc">{project.description}</p>
+                  {project.title === "Manidina Airports" && (
+                    <p className="project-link">
+                      <a href="https://manidina.tanikomadagascar.com">
+                        manidina.tanikomadagascar.com
+                        <ArrowIcon />
+                      </a>
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section>
-          <h2>Langages de programmation</h2>
-          <ul className="tags">
-            {languages.map((lang) => (
-              <li key={lang}>{lang}</li>
-            ))}
-          </ul>
+        <section id="competences" aria-labelledby="competences-titre">
+          <div className="container">
+            <p className="section-number">03</p>
+            <h2 id="competences-titre">Compétences</h2>
+            <div className="skills-block">
+              <h3>Langages de programmation</h3>
+              <ul className="tags tags-solid">
+                {languages.map((lang) => (
+                  <li key={lang}>{lang}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="skills-block">
+              <h3>Technologies</h3>
+              <ul className="tags">
+                {technologies.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
-        <section>
-          <h2>Technologies</h2>
-          <ul className="tags">
-            {technologies.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
+        <section id="formation" aria-labelledby="formation-titre">
+          <div className="container">
+            <p className="section-number">04</p>
+            <h2 id="formation-titre">Formation</h2>
+            <div className="education-list">
+              <article className="education-card">
+                <p className="education-period">Université d&apos;Antananarivo, 2023 à 2026</p>
+                <h3>Licence MISA, Mathématique Informatique Statistique Appliquée</h3>
+                <p>Compétences en fabrications numériques.</p>
+              </article>
+              <article className="education-card">
+                <p className="education-period">Saint Michel Amparibe, Antananarivo, 2022 à 2023</p>
+                <h3>Baccalauréat série C</h3>
+              </article>
+            </div>
+          </div>
         </section>
 
-        <section>
-          <h2>Formation</h2>
-          <article className="project">
-            <h3>Licence MISA, Mathématique Informatique Statistique Appliquée</h3>
-            <p className="meta">Université d'Antananarivo, 2023 à 2026</p>
-            <p>Compétences en fabrications numériques.</p>
-          </article>
-          <article className="project">
-            <h3>Baccalauréat série C</h3>
-            <p className="meta">Saint Michel Amparibe, Antananarivo, 2022 à 2023</p>
-          </article>
+        <section id="methode" aria-labelledby="methode-titre">
+          <div className="container">
+            <p className="section-number">05</p>
+            <h2 id="methode-titre">Ma méthode de gestion de projet</h2>
+            <p className="lead">
+              Ma méthode, c&apos;est la méthode Agile, avec des itérations courtes,
+              des tests et des retours réguliers. Je travaille comme ça, dans
+              mes projets :
+            </p>
+            <ol className="method-list">
+              {methodSteps.map((step, index) => (
+                <li key={step}>
+                  <span className="method-step-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        <section>
-          <h2>Ma méthode de gestion de projet</h2>
-          <p>
-            Ma méthode, c'est la méthode Agile, avec des itérations courtes,
-            des tests et des retours réguliers. Je travaille comme ça, dans
-            mes projets :
-          </p>
-          <ul>
-            <li>Écouter l'équipe et comprendre le besoin, avant de construire.</li>
-            <li>Travailler par petites itérations courtes, et montrer le résultat.</li>
-            <li>Tester en vrai, dans le navigateur, avec de vraies données.</li>
-            <li>Prendre les retours de l'équipe, et corriger.</li>
-            <li>Sauvegarder avant de changer quelque chose.</li>
-            <li>Vérifier avant de dire que c'est fini.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Contact</h2>
-          <ul className="contact-list">
-            <li>
-              <a href="mailto:manitraherimanantsoa51@gmail.com">
-                <MailIcon />
-                manitraherimanantsoa51@gmail.com
-              </a>
-            </li>
-            <li>
-              <a href="https://wa.me/261340425089">
-                <WhatsAppIcon />
-                +261 34 04 25 089
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/christian-manidina">
-                <LinkedInIcon />
-                linkedin.com/in/christian-manidina
-              </a>
-            </li>
-          </ul>
+        <section id="contact" aria-labelledby="contact-titre">
+          <div className="container">
+            <p className="section-number">06</p>
+            <h2 id="contact-titre">Contact</h2>
+            <ul className="contact-grid">
+              <li>
+                <a className="contact-card" href="mailto:manitraherimanantsoa51@gmail.com">
+                  <span className="contact-icon"><MailIcon /></span>
+                  <span className="contact-label">E-mail</span>
+                  <span className="contact-value">manitraherimanantsoa51@gmail.com</span>
+                  <span className="contact-action">Envoyer un e-mail <ArrowIcon /></span>
+                </a>
+              </li>
+              <li>
+                <a className="contact-card" href="https://wa.me/261340425089">
+                  <span className="contact-icon"><WhatsAppIcon /></span>
+                  <span className="contact-label">WhatsApp</span>
+                  <span className="contact-value">+261 34 04 25 089</span>
+                  <span className="contact-action">Ouvrir WhatsApp <ArrowIcon /></span>
+                </a>
+              </li>
+              <li>
+                <a className="contact-card" href="https://www.linkedin.com/in/christian-manidina">
+                  <span className="contact-icon"><LinkedInIcon /></span>
+                  <span className="contact-label">LinkedIn</span>
+                  <span className="contact-value">linkedin.com/in/christian-manidina</span>
+                  <span className="contact-action">Voir le profil <ArrowIcon /></span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </section>
       </main>
+
       <footer>
-        <p>HERIMANANTSOA Manitriniaina Christian, Antananarivo, Madagascar</p>
+        <div className="container footer-inner">
+          <p>HERIMANANTSOA Manitriniaina Christian, Antananarivo, Madagascar</p>
+        </div>
       </footer>
     </>
   );
