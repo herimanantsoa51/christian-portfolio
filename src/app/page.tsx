@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 const projects = [
   {
     description:
@@ -91,31 +89,21 @@ export default function Home() {
   return (
     <>
       <header>
-        <div className="hero">
-          <Image
-            src="/photo.jpg"
-            alt="Photo de HERIMANANTSOA Manitriniaina Christian"
-            width={160}
-            height={184}
-          />
-          <div>
-            <h1>HERIMANANTSOA Manitriniaina Christian</h1>
-            <p className="subtitle">
-              Responsable système et DevOps, développeur, chef de projet confirmé
-            </p>
-            <p className="meta">
-              Licence MISA, Mathématique Informatique Statistique Appliquée,
-              Université d'Antananarivo
-            </p>
-            <p className="meta">Antananarivo, Madagascar</p>
-          </div>
-        </div>
+        <h1>HERIMANANTSOA Manitriniaina Christian</h1>
+        <p className="subtitle">
+          Responsable système et DevOps, développeur, chef de projet
+        </p>
+        <p className="meta">
+          Licence MISA, Mathématique Informatique Statistique Appliquée,
+          Université d'Antananarivo, 2023 à 2026
+        </p>
+        <p className="meta">Antananarivo, Madagascar</p>
       </header>
       <main>
         <section>
           <h2><strong>PROFILE</strong></h2>
           <p>
-            Responsable système et DevOps, développeur, chef de projet confirmé.
+            Responsable système et DevOps, développeur, chef de projet.
             Mes compétences en fabrications numériques d'abord, et ma passion
             pour l'aviation, avec Manidina Airports en exemple : une carte
             mondiale interactive avec 89 000 aéroports. Je construis des

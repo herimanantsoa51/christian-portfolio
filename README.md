@@ -1,7 +1,7 @@
 # Portfolio de HERIMANANTSOA Manitriniaina Christian
 
 Portfolio personnel de HERIMANANTSOA Manitriniaina Christian,
-Responsable système et DevOps, développeur, chef de projet confirmé.
+Responsable système et DevOps, développeur, chef de projet.
 
 Site : https://christian.tanikomadagascar.com
 
